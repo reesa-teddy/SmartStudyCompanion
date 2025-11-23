@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Study Companion</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="app">
+    <header>
+      <h1>Smart Study Companion</h1>
+      <div id="user-area"></div>
+    </header>
+
+    <section id="auth-area">
+      <div class="card">
+        <h2>Login</h2>
+        <input id="loginEmail" placeholder="Email">
+        <input id="loginPass" type="password" placeholder="Password">
+        <button id="btnLogin">Login</button>
+        <p>Or <a id="showRegister">register</a></p>
+      </div>
+
+      <div class="card" id="registerCard" style="display:none;">
+        <h2>Register</h2>
+        <input id="regName" placeholder="Full name">
+        <input id="regEmail" placeholder="Email">
+        <input id="regPass" type="password" placeholder="Password">
+        <button id="btnRegister">Create account</button>
+        <p><a id="showLogin">Back to login</a></p>
+      </div>
+    </section>
+
+    <section id="dashboard" style="display:none;">
+      <nav>
+        <button data-page="todo">To-Do</button>
+        <button data-page="timer">Timer</button>
+        <button data-page="notes">Notes</button>
+        <button data-page="quotes">Quotes</button>
+        <select id="themeSelect"><option value="default">Theme</option><option value="pastel">Pastel</option><option value="neon">Neon</option><option value="dark">Dark</option><option value="earth">Earth</option></select>
+        <button id="logoutBtn">Logout</button>
+      </nav>
+
+      <div id="page-todo" class="page" style="display:none;"><h2>To-Do</h2>
+        <div id="todo-stats"></div>
+        <input id="todoInput" placeholder="New task"><button id="addTodo">Add</button>
+        <ul id="todoList"></ul>
+      </div>
+
+      <div id="page-timer" class="page" style="display:none;"><h2>Focus Timer</h2>
+        <div>
+          <input type="number" id="timerMinutes" value="25" min="1"> minutes
+          <button id="startTimer">Start</button>
+          <button id="stopTimer">Stop</button>
+        </div>
+        <div id="timerDisplay">25:00</div>
+      </div>
+
+      <div id="page-notes" class="page" style="display:none;"><h2>Notes</h2>
+        <textarea id="notesArea" rows="10" style="width:100%"></textarea>
+        <div id="notesSaved" style="opacity:0.7;font-size:0.9em">Auto-saved</div>
+      </div>
+
+      <div id="page-quotes" class="page" style="display:none;"><h2>Quotes</h2>
+        <div id="quoteBox"></div>
+      </div>
+    </section>
+
+    <div id="achievement" class="toast" style="display:none"></div>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
