@@ -104,6 +104,7 @@ Future Improvements
 
 
 Author
+
 Reesa Teddy
 
 Independently designed and developed the complete application, including frontend, backend, database integration, and feature implementation.
